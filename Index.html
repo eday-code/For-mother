@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Ibu Tersayang 💗</title>
+<meta name="theme-color" content="#fbe4ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  /* ========== WARNA (silakan diubah) ========== */
+  :root{
+    --pink-muda:#fdf0f3;
+    --pink:#f7d3dc;
+    --pink-tua:#e8a5b7;
+    --rose:#a94f68;
+    --emas:#c9a45c;
+    --emas-muda:#e9d29a;
+    --putih:#fffdfb;
+    --teks:#5c3b45;
+    --skrip:"Great Vibes", "Snell Roundhand", cursive;
+    --serif:"Cormorant Garamond", Georgia, serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  body{
+    font-family:var(--serif);
+    color:var(--teks);
+    background:radial-gradient(circle at 50% 0%, #fff 0%, var(--pink-muda) 40%, var(--pink) 100%) fixed;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+
+  /* ========== HALAMAN AMPLOP ========== */
+  #pembuka{
+    position:relative;z-index:2;
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2.5rem;padding:2rem 1rem;text-align:center;
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  #pembuka.pergi{opacity:0;transform:translateY(30px) scale(.96)}
+  .tanggal{font-size:1.15rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose)}
+
+  .amplop{
+    --l:min(88vw, 440px);
+    position:relative;
+    width:var(--l);height:calc(var(--l) * .66);
+    border:0;background:none;cursor:pointer;
+    perspective:1000px;
+    font:inherit;color:inherit;
+    animation:melayang 4s ease-in-out infinite;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .amplop:focus-visible{outline:3px solid var(--emas);outline-offset:10px;border-radius:12px}
+  .amplop > span{position:absolute;display:block}
+  .belakang{inset:0;background:#e9aebd;border-radius:10px;box-shadow:0 22px 45px rgba(169,79,104,.28)}
+  .kertas{
+    left:7%;right:7%;top:8%;height:80%;z-index:2;
+    background:var(--putih);border-radius:8px;border:1px solid var(--emas-muda);
+    padding-top:6%;font-family:var(--skrip);font-size:calc(var(--l) * .08);color:var(--rose);
+    transition:transform 1s cubic-bezier(.3,.8,.3,1) .55s;
+  }
+  .depan{inset:0;z-index:3;border-radius:10px;overflow:hidden}
+  .depan::before,.depan::after{content:"";position:absolute;inset:0}
+  .depan::before{ /* sisi kiri & kanan */
+    background:linear-gradient(90deg,#f8d5de,#f3c3cf 50%,#f8d5de);
+    clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  }
+  .depan::after{ /* lipatan bawah */
+    background:linear-gradient(#fbe3e9,#f6ccd7);
+    clip-path:polygon(0 100%,50% 47%,100% 100%);
+  }
+  .tulisan{
+    left:0;right:0;bottom:7%;z-index:4;
+    font-family:var(--skrip);font-size:calc(var(--l) * .092);color:var(--rose);
+    white-space:nowrap;
+  }
+  .tutup{
+    left:0;right:0;top:0;height:60%;z-index:5;
+    transform-origin:top center;
+    transition:transform .8s ease, z-index 0s .4s;
+    filter:drop-shadow(0 4px 4px rgba(169,79,104,.22));
+  }
+  .tutup::before{
+    content:"";position:absolute;inset:0;border-radius:10px 10px 0 0;
+    background:linear-gradient(#f1bac8,#f7d0da);
+    clip-path:polygon(0 0,100% 0,54% 96%,50% 100%,46% 96%);
+  }
+  .segel{
+    left:50%;top:60%;z-index:6;
+    width:calc(var(--l) * .16);aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f6e3ae, var(--emas) 60%, #a98538);
+    box-shadow:0 4px 10px rgba(120,80,30,.35), inset 0 0 0 4px rgba(255,255,255,.25);
+    display:grid !important;place-items:center;
+    transition:opacity .35s, transform .35s;
+  }
+  .segel svg{width:52%;fill:var(--putih)}
+
+  .amplop.buka{animation:none}
+  .amplop.buka .tutup{transform:rotateX(180deg);z-index:1}
+  .amplop.buka .segel{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+  .amplop.buka .kertas{transform:translateY(-55%)}
+
+  .petunjuk{font-size:1.25rem;font-style:italic;animation:denyut 2.2s ease-in-out infinite}
+
+  /* ========== SURAT ========== */
+  #surat{
+    position:relative;z-index:2;
+    width:min(100% - 1.5rem, 680px);
+    margin:0 auto;
+    padding:2rem 0 7rem;
+  }
+  .lembar{
+    background:var(--putih);
+    border-radius:20px;
+    padding:clamp(2.2rem,7vw,3.8rem) clamp(1.3rem,6vw,3.5rem);
+    box-shadow:0 30px 70px rgba(169,79,104,.22);
+    border:1px solid var(--emas-muda);
+    outline:1px solid var(--emas-muda);outline-offset:-10px;
+    text-align:center;
+    opacity:0;transform:translateY(90px) scale(.95);
+    transition:opacity 1.4s ease, transform 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  #surat.tampil .lembar{opacity:1;transform:none}
+
+  h1{font-family:var(--skrip);font-weight:400;color:var(--rose);font-size:clamp(2.7rem,11vw,4.4rem);line-height:1.2}
+  .garis{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1rem 0 2rem;color:var(--emas)}
+  .garis::before,.garis::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--emas))}
+  .garis::after{transform:scaleX(-1)}
+
+  .foto{
+    width:min(100%, 320px);aspect-ratio:4/5;margin:0 auto 2.4rem;
+    padding:8px;border:2px solid var(--emas);
+    border-radius:999px 999px 18px 18px;
+    box-shadow:0 14px 34px rgba(169,79,104,.22);
+  }
+  .bingkai{
+    position:relative;width:100%;height:100%;overflow:hidden;
+    border-radius:999px 999px 12px 12px;
+    background:linear-gradient(var(--pink-muda),var(--pink));
+    display:grid;place-items:center;
+  }
+  .bingkai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .pengganti{padding:1rem;font-style:italic;color:var(--rose);font-size:1.15rem}
+
+  .pesan{font-size:clamp(1.2rem,4.5vw,1.38rem);line-height:1.75;font-weight:500}
+  .pesan p{margin-bottom:1.3rem}
+  .pesan .salam{font-family:var(--skrip);font-size:2.1rem;color:var(--rose);font-weight:400}
+  .ttd{margin-top:2rem;font-style:italic}
+  .ttd strong{display:block;font-family:var(--skrip);font-weight:400;font-style:normal;font-size:2.2rem;color:var(--rose)}
+
+  /* paragraf muncul satu per satu saat digulir */
+  .muncul{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease, transform 1.1s ease}
+  .muncul.terlihat{opacity:1;transform:none}
+
+  .tombol-peluk{
+    margin-top:2rem;padding:.8rem 1.8rem;cursor:pointer;
+    font:600 1.15rem var(--serif);color:var(--putih);
+    background:linear-gradient(135deg,#c56b83,var(--rose));
+    border:1px solid var(--emas-muda);border-radius:999px;
+    box-shadow:0 8px 20px rgba(169,79,104,.3);
+  }
+
+  /* ========== TOMBOL MUSIK ========== */
+  #musik{
+    position:fixed;z-index:10;
+    right:max(1rem, env(safe-area-inset-right));
+    bottom:max(1rem, env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:.5rem;
+    padding:.7rem 1.1rem;cursor:pointer;
+    font:600 1rem var(--serif);color:var(--rose);
+    background:rgba(255,253,251,.94);
+    border:1.5px solid var(--emas);border-radius:999px;
+    box-shadow:0 8px 22px rgba(169,79,104,.25);
+  }
+  button:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+
+  #notif{
+    position:fixed;z-index:11;left:50%;bottom:5.5rem;transform:translateX(-50%);
+    width:min(90vw,380px);padding:.8rem 1rem;text-align:center;
+    background:var(--teks);color:#fff;border-radius:12px;font-size:1rem;
+  }
+
+  /* ========== EFEK HATI & BUNGA ========== */
+  #efek{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  #efek.depan-layar{z-index:5}
+  .jatuh{position:absolute;top:-40px;animation:jatuh linear infinite}
+  .terbang{position:absolute;bottom:-40px;animation:terbang ease-out forwards}
+  .jatuh svg,.terbang svg{display:block;width:100%;height:100%}
+
+  @keyframes jatuh{
+    0%{transform:translate(0,0) rotate(0);opacity:0}
+    10%{opacity:.75}
+    50%{transform:translate(35px,52vh) rotate(180deg)}
+    90%{opacity:.65}
+    100%{transform:translate(-10px,108vh) rotate(360deg);opacity:0}
+  }
+  @keyframes terbang{
+    0%{transform:translateY(0) scale(.5);opacity:0}
+    15%{opacity:1}
+    100%{transform:translate(var(--geser),-95vh) scale(1.1) rotate(25deg);opacity:0}
+  }
+  @keyframes melayang{50%{transform:translateY(-10px)}}
+  @keyframes denyut{50%{opacity:.45}}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition-duration:.01s !important;transition-delay:0s !important}
+    #efek{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="efek" aria-hidden="true"></div>
+
+<!-- ========== AMPLOP ========== -->
+<main id="pembuka">
+  <p class="tanggal">Selamat Hari Ibu · 22 Desember</p>
+
+  <button class="amplop" id="amplop" type="button" aria-label="Buka surat untuk Ibu tersayang">
+    <span class="belakang"></span>
+    <span class="kertas">Dengan penuh cinta</span>
+    <span class="depan"></span>
+    <span class="tutup"></span>
+    <span class="tulisan">Untuk Ibu Tersayang</span>
+    <span class="segel">
+      <svg viewBox="0 0 24 24"><path d="M12 21S3 15 3 8.8C3 6 5.2 4 7.7 4c1.8 0 3.4 1 4.3 2.6C12.900 5 14.500 4 16.300 4 18.800 4 21 6 21 8.800 21 15 12 21 12 21z"/></svg>
+    </span>
+  </button>
+
+  <p class="petunjuk">Sentuh amplop untuk membukanya</p>
+</main>
+
+<!-- ========== ISI SURAT ========== -->
+<section id="surat" hidden>
+  <article class="lembar">
+    <h1 tabindex="-1" id="judul">Selamat Hari Ibu</h1>
+    <div class="garis">❀</div>
+
+    <div class="foto muncul">
+      <div class="bingkai">
+        <span class="pengganti">Foto Ibu<br>(letakkan file ibu.jpg)</span>
+        <img id="fotoIbu" src="eday.jpg" alt="Foto Ibu tersayang">
+      </div>
+    </div>
+
+    <!-- ✏️ UBAH PESAN DI SINI -->
+    <div class="pesan">
+      <p class="salam muncul">Ibu tersayang,</p>
+      <p class="muncul">Ada banyak hal yang ingin kusampaikan, tetapi sering kali hanya tersimpan di dalam hati. Hari ini, izinkan aku mengatakannya: terima kasih, Bu.</p>
+      <p class="muncul">Terima kasih untuk tangan yang dulu menuntun langkah pertamaku, untuk pelukan yang membuat segala takut mereda, dan untuk doa yang tak pernah putus, bahkan saat aku lupa memintanya.</p>
+      <p class="muncul">Ibu sering bilang sudah makan, padahal ingin aku yang makan lebih dulu. Ibu bilang tidak lelah, padahal seharian belum beristirahat. Kini aku mulai mengerti, betapa besar cinta yang tersembunyi di balik kata-kata sederhana itu.</p>
+      <p class="muncul">Maaf jika aku pernah membuat Ibu khawatir, berkata terlalu keras, atau terlalu sibuk untuk sekadar menemani Ibu bercerita.</p>
+      <p class="muncul">Sejauh apa pun aku melangkah, Ibu adalah rumah tempat hatiku selalu pulang. Semoga Ibu selalu sehat, bahagia, dan dikelilingi kasih sayang sebanyak yang telah Ibu berikan.</p>
+      <p class="salam muncul">Aku sayang Ibu, hari ini dan selamanya.</p>
+      <p class="ttd muncul">Dengan sepenuh hati,<strong>Anakmu</strong></p>
+    </div>
+
+    <button class="tombol-peluk muncul" id="peluk" type="button">Kirim Peluk untuk Ibu 🤍</button>
+  </article>
+</section>
+
+<button id="musik" type="button" hidden>▶ Putar Musik</button>
+<div id="notif" role="status" hidden></div>
+
+<!-- Letakkan file lagu.mp3 di folder yang sama dengan index.html -->
+<audio id="lagu" src="hghjj.mp3" loop preload="auto"></audio>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const amplop = $('amplop'), pembuka = $('pembuka'), surat = $('surat');
+  const lagu = $('lagu'), tombol = $('musik'), notif = $('notif'), efek = $('efek');
+  const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Foto: tampilkan teks pengganti bila ibu.jpg tidak ada ---------- */
+  const foto = $('fotoIbu');
+  const sembunyikanFoto = () => foto.hidden = true;
+  foto.addEventListener('error', sembunyikanFoto);
+  if (foto.complete && !foto.naturalWidth) sembunyikanFoto();
+
+  /* ---------- Musik ---------- */
+  let timerNotif;
+  function beriTahu(teks){
+    notif.textContent = teks;
+    notif.hidden = false;
+    clearTimeout(timerNotif);
+    timerNotif = setTimeout(() => notif.hidden = true, 5000);
+  }
+  function putar(){
+    if (lagu.error) lagu.load();
+    lagu.play().catch(() => beriTahu('Musik belum bisa diputar. Pastikan file lagu.mp3 ada di folder yang sama.'));
+  }
+  lagu.addEventListener('play',  () => tombol.textContent = '❚❚ Hentikan Musik');
+  lagu.addEventListener('pause', () => tombol.textContent = '▶ Putar Musik');
+  tombol.addEventListener('click', () => lagu.paused ? putar() : lagu.pause());
+
+  /* ---------- Buka amplop ---------- */
+  amplop.addEventListener('click', () => {
+    putar();                       // harus langsung di dalam klik agar diizinkan browser HP
+    amplop.disabled = true;
+    amplop.classList.add('buka');
+    tombol.hidden = false;
+    hujanHati(14);
+
+    setTimeout(() => pembuka.classList.add('pergi'), tenang ? 0 : 1900);
+    setTimeout(() => {
+      pembuka.hidden = true;
+      surat.hidden = false;
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        surat.classList.add('tampil');
+        amati();
+      }));
+      $('judul').focus({preventScroll:true});
+    }, tenang ? 50 : 2700);
+  });
+
+  /* ---------- Paragraf muncul perlahan ---------- */
+  function amati(){
+    let antre = 0;
+    const pengamat = new IntersectionObserver(daftar => {
+      daftar.filter(d => d.isIntersecting).forEach(d => {
+        d.target.style.transitionDelay = (antre++ * .35) + 's';
+        d.target.classList.add('terlihat');
+        pengamat.unobserve(d.target);
+      });
+      antre = 0;
+    }, {threshold:.15});
+    document.querySelectorAll('.muncul').forEach(el => pengamat.observe(el));
+  }
+
+  /* ---------- Hati & bunga ---------- */
+  const hati = warna => `<svg viewBox="0 0 24 24"><path fill="${warna}" d="M12 21S3 15 3 8.8C3 6 5.2 4 7.7 4c1.8 0 3.4 1 4.3 2.600C12.900 5 14.500 4 16.300 4 18.800 4 21 6 21 8.800 21 15 12 21 12 21z"/></svg>`;
+  const bunga = warna => `<svg viewBox="-12 -12 24 24"><g fill="${warna}">${[0,72,144,216,288].map(s => `<ellipse cy="-6" rx="4.300" ry="5.500" transform="rotate(${s})"/>`).join('')}</g><circle r="3" fill="#d9b566"/></svg>`;
+  const warna = ['#e8a5b7','#f2bfcc','#d98098','#e9d29a','#ffffff'];
+  const acak = (a,b) => a + Math.random() * (b - a);
+
+  function bentuk(kelas){
+    const el = document.createElement('span');
+    el.className = kelas;
+    el.innerHTML = (Math.random() < .5 ? hati : bunga)(warna[Math.floor(Math.random() * warna.length)]);
+    const ukuran = acak(12, 24);
+    el.style.width = el.style.height = ukuran + 'px';
+    el.style.left = acak(0, 95) + '%';
+    return el;
+  }
+
+  // kelopak yang jatuh terus-menerus (lebih sedikit di HP)
+  if (!tenang){
+    const jumlah = innerWidth < 600 ? 14 : 26;
+    for (let i = 0; i < jumlah; i++){
+      const el = bentuk('jatuh');
+      const durasi = acak(10, 19);
+      el.style.animationDuration = durasi + 's';
+      el.style.animationDelay = -acak(0, durasi) + 's';
+      efek.appendChild(el);
+    }
+  }
+
+  // semburan hati saat amplop dibuka / tombol peluk ditekan
+  function hujanHati(n){
+    if (tenang) return;
+    efek.classList.add('depan-layar');
+    for (let i = 0; i < n; i++){
+      const el = bentuk('terbang');
+      el.innerHTML = hati(warna[Math.floor(Math.random() * 3)]);
+      el.style.setProperty('--geser', acak(-60, 60) + 'px');
+      el.style.animationDuration = acak(2.5, 4.5) + 's';
+      el.style.animationDelay = acak(0, .8) + 's';
+      el.addEventListener('animationend', () => el.remove());
+      efek.appendChild(el);
+    }
+  }
+
+  $('peluk').addEventListener('click', () => {
+    hujanHati(24);
+    beriTahu('Peluk hangat untuk Ibu 🤍');
+  });
+</script>
+</body>
+</html>
